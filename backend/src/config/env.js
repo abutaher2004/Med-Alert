@@ -20,8 +20,11 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET || "dev-only-secret-change-me",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "8h",
 
-  // Which website address may call this API (CORS)
-  clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+  // Which website addresses may call this API (CORS)
+  clientOrigins: (process.env.CLIENT_ORIGIN || "http://localhost:5173")
+    .split(",")
+    .map((s) => s.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
 };
 
 if (!process.env.JWT_SECRET) {
