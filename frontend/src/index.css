@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= Dark theme (default) ================= */
+:root {
+  --scheme: dark;
+
+  --bg: #070d1c;
+  --bg-side: #0a1124;
+  --card: #0e1830;
+  --border: #1a2744;
+  --text: #e6edf7;
+  --muted: #7d8bab;
+
+  --input-bg: #050b18;
+  --head-bg: #0a1327;
+  --modal-bg: #0d1730;
+  --modal-head: #081020;
+  --row-line: #14213d;
+  --btn-neutral: #1e293b;
+  --hover: rgba(56, 189, 248, 0.08);
+  --hover-strong: rgba(56, 189, 248, 0.15);
+  --login-glow: #10264d;
+
+  /* Expired / expiring soon row & alert */
+  --exp-bg: rgba(127, 29, 29, 0.55);
+  --exp-hover: rgba(127, 29, 29, 0.7);
+  --exp-text: #fecaca;
+  --exp-low: #fca5a5;
+  --soon-bg: rgba(113, 63, 18, 0.5);
+  --soon-hover: rgba(113, 63, 18, 0.65);
+  --soon-text: #fde68a;
+
+  /* Data colors */
+  --blue: #38bdf8;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --green: #34d399;
+  --purple: #a78bfa;
+
+  /* Theme color (Settings theke bodlay, theme.js set kore) */
+  --accent: #06b6d4;
+  --accent-2: #2563eb;
+  --accent-deep: #0e7490;
+  --accent-deep2: #0b5a78;
+  --on-accent: #04202a;
+}
+
+/* ================= Light theme ================= */
+:root[data-theme="light"] {
+  --scheme: light;
+
+  --bg: #f1f5f9;
+  --bg-side: #ffffff;
+  --card: #ffffff;
+  --border: #dbe3ee;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --input-bg: #f8fafc;
+  --head-bg: #eef2f7;
+  --modal-bg: #ffffff;
+  --modal-head: #f1f5f9;
+  --row-line: #e8edf4;
+  --btn-neutral: #e2e8f0;
+  --hover: rgba(14, 116, 144, 0.07);
+  --hover-strong: rgba(14, 116, 144, 0.14);
+  --login-glow: #dbeafe;
+
+  --exp-bg: #fee2e2;
+  --exp-hover: #fecaca;
+  --exp-text: #991b1b;
+  --exp-low: #b91c1c;
+  --soon-bg: #fef3c7;
+  --soon-hover: #fde68a;
+  --soon-text: #92400e;
+
+  --blue: #0284c7;
+  --yellow: #d97706;
+  --red: #dc2626;
+  --green: #059669;
+  --purple: #7c3aed;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px;
+  overflow-y: auto;
+}
+
+/* Light mode e shadow halka */
+:root[data-theme="light"] .login-card,
+:root[data-theme="light"] .modal,
+:root[data-theme="light"] .qty-box,
+:root[data-theme="light"] .invoice-box {
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme="light"] .modal-overlay,
+:root[data-theme="light"] .bill-overlay {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+:root[data-theme="light"] .alert-count {
+  color: #fff;
+}

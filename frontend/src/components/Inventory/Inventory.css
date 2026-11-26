@@ -1,0 +1,423 @@
+.inventory {
+  position: relative;
+}
+
+/* ---------- top bar ---------- */
+.inv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.inv-top h1 {
+  font-size: 22px;
+}
+
+.inv-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.inv-actions button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-undo {
+  background: #eab308;
+  color: #1a1400;
+}
+
+.btn-undo:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-refresh {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border) !important;
+}
+
+.btn-refresh:hover {
+  background: var(--hover);
+}
+
+.btn-new {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-new:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- search + filter ---------- */
+.inv-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 320px;
+  padding: 0 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.search-box:focus-within {
+  border-color: var(--accent);
+}
+
+.search-box input {
+  flex: 1;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.inv-filter label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.inv-filter select {
+  padding: 9px 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+/* ---------- table ---------- */
+.table-wrap {
+  max-height: calc(100vh - 230px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 12px;
+  text-align: left;
+  background: var(--head-bg);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--row-line);
+  white-space: nowrap;
+}
+
+.num {
+  text-align: right;
+}
+
+tbody tr:hover {
+  background: var(--hover);
+}
+
+tbody tr.expired {
+  background: var(--exp-bg);
+  color: var(--exp-text);
+}
+
+tbody tr.expired:hover {
+  background: var(--exp-hover);
+}
+
+tbody tr.soon {
+  background: var(--soon-bg);
+  color: var(--soon-text);
+}
+
+tbody tr.soon:hover {
+  background: var(--soon-hover);
+}
+
+td.low {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+tr.expired td.low {
+  color: var(--exp-low);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px !important;
+}
+
+/* Action column: scroll korleo dan pashe shob somoy dekha jabe */
+th.act,
+td.act {
+  position: sticky;
+  right: 0;
+  background: var(--card);
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: -6px 0 10px rgba(0, 0, 0, 0.35);
+}
+
+th.act {
+  z-index: 2;
+}
+
+.btn-edit,
+.btn-del {
+  padding: 5px 12px;
+  margin: 0 3px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+}
+
+.btn-edit {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.btn-edit:hover {
+  background: var(--hover-strong);
+}
+
+.btn-del {
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.btn-del:hover {
+  background: rgba(248, 113, 113, 0.15);
+}
+
+/* Edit e ID bodlano jay na */
+.form-row input.locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Delete confirm popup */
+.modal.confirm {
+  max-width: 400px;
+}
+
+.modal.confirm p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.confirm-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px !important;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- footer ---------- */
+.inv-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend-inline .lg {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px 0 12px;
+  border-radius: 2px;
+}
+
+.lg.expired { background: #b91c1c; }
+.lg.soon { background: #b45309; }
+.lg.lowq { background: var(--yellow); }
+
+/* ---------- Add Medicine popup ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--modal-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.modal-head {
+  padding: 16px 22px;
+  font-size: 17px;
+  font-weight: 700;
+  background: var(--modal-head);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head span {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.modal-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-row label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.req {
+  color: var(--red);
+}
+
+.form-row input,
+.form-row select {
+  padding: 9px 11px;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  color-scheme: var(--scheme);
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  border-color: var(--accent);
+}
+
+.form-error {
+  margin-top: 6px;
+  padding: 9px 12px;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: var(--red);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-foot button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background: var(--btn-neutral);
+  color: var(--text);
+}
+
+.btn-add {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-add:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- success message ---------- */
+.toast {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 100;
+  padding: 13px 20px;
+  background: #064e3b;
+  border: 1px solid #10b981;
+  color: #d1fae5;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: toast-in 0.25s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

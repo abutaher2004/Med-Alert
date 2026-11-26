@@ -1,0 +1,167 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 20%, var(--login-glow) 0%, var(--bg) 60%);
+}
+
+.login-card {
+  width: 360px;
+  padding: 36px 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo image (change width / height to make it bigger or smaller) */
+.login-logo {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 28px; /* the last number is the gap between the logo and the title */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-logo img {
+  width: 300%;
+  height: 300%;
+  object-fit: contain;
+}
+
+.login-card h1 {
+  text-align: center;
+  font-size: 22px;
+}
+
+.login-sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0 24px;
+}
+
+.login-card label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.login-card input {
+  padding: 11px 13px;
+  margin-bottom: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: var(--accent);
+}
+
+/* Show password checkbox */
+.login-card .login-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -6px 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.login-card .login-check input {
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+
+.login-card button {
+  padding: 12px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  filter: brightness(1.1);
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Small text link ("Forgot password?", "Back to login") */
+.login-card button.login-link {
+  padding: 0;
+  margin: 14px auto 0;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.login-card button.login-link:hover {
+  filter: brightness(1.2);
+}
+
+/* Messages */
+.login-error {
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--red);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.login-success {
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.login-notice {
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  background: var(--soon-bg);
+  color: var(--soon-text);
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* New password rules (Forgot password page) */
+.login-rules {
+  list-style: none;
+  margin: -8px 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.login-rules li.ok {
+  color: var(--green);
+}

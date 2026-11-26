@@ -1,0 +1,98 @@
+-- =====================================================================
+-- MedAlert v3  |  FILE 5 of 5: DEMO QUERIES (for your report / viva)   [PostgreSQL]
+-- =====================================================================
+-- Nothing in this file changes data except the two "sell" examples.
+-- Run the queries ONE AT A TIME in pgAdmin's Query Tool (or psql).
+-- (Your v2 examples are kept, plus new ones for the bills / categories.)
+-- =====================================================================
+
+-- ===== BASICS =====
+-- Current stock:
+--   SELECT code, name, stock_quantity, expiry_date FROM medicines WHERE is_deleted = 0;
+-- Low / out-of-stock alerts with supplier info:
+--   SELECT * FROM stock_alerts;
+-- Expired / expiring-soon alerts:
+--   SELECT * FROM expiry_alerts;
+--
+-- Trigger demo 1: sell 2 Vitamin C (stock drops by 2 automatically)
+--   INSERT INTO sales (medicine_id, quantity) VALUES (3, 2);
+-- Trigger demo 2: oversell -> fails with "Not enough stock for ..."
+--   INSERT INTO sales (medicine_id, quantity) VALUES (6, 9999);
+-- Trigger demo 3: sell an expired medicine -> fails with "... is expired"
+--   INSERT INTO sales (medicine_id, quantity) VALUES (1, 1);
+
+-- ===== JOINS =====
+-- 1. INNER JOIN: medicines with their category name
+--   SELECT m.code, m.name, c.category_name
+--   FROM medicines m
+--   JOIN categories c ON m.category_id = c.category_id;
+--
+-- 2. Four-table JOIN: every bill line with customer, medicine and supplier
+--   SELECT b.bill_no, b.customer_name, m.name AS medicine, s.quantity,
+--          s.unit_price, su.supplier_name
+--   FROM bills b
+--   JOIN sales s            ON s.bill_id     = b.bill_id
+--   JOIN medicines m        ON s.medicine_id = m.medicine_id
+--   LEFT JOIN suppliers su  ON m.supplier_id = su.supplier_id
+--   ORDER BY b.created_at DESC;
+--
+-- 3. Saved views (same idea, already written for you):
+--   SELECT * FROM sales_report;
+--   SELECT * FROM sales_summary;
+--
+-- 4. LEFT JOIN: medicines each supplier provides (CityMed shows 0)
+--   SELECT su.supplier_name, COUNT(m.medicine_id) AS medicines_supplied
+--   FROM suppliers su
+--   LEFT JOIN medicines m ON su.supplier_id = m.supplier_id
+--   GROUP BY su.supplier_id, su.supplier_name;
+--
+-- 5. GROUP BY + JOIN: stock value (buy price x quantity) per category
+--   SELECT c.category_name, SUM(m.stock_quantity * m.buy_price) AS stock_value
+--   FROM categories c
+--   JOIN medicines m ON m.category_id = c.category_id
+--   WHERE m.is_deleted = 0
+--   GROUP BY c.category_id, c.category_name
+--   ORDER BY stock_value DESC;
+
+-- ===== NESTED QUERIES (SUBQUERIES) =====
+-- 6. Scalar subquery: stock below the average
+--   SELECT name, stock_quantity
+--   FROM medicines
+--   WHERE stock_quantity < (SELECT AVG(stock_quantity) FROM medicines);
+--
+-- 7. IN: medicines sold at least once
+--   SELECT name FROM medicines
+--   WHERE medicine_id IN (SELECT medicine_id FROM sales);
+--
+-- 8. NOT IN: medicines never sold (also saved as a view)
+--   SELECT * FROM never_sold;
+--
+-- 9. Correlated subquery: total sold, worked out per medicine row
+--   SELECT m.name,
+--          (SELECT COALESCE(SUM(s.quantity), 0)
+--             FROM sales s WHERE s.medicine_id = m.medicine_id) AS total_sold
+--   FROM medicines m;
+--
+-- 10. EXISTS: suppliers that supply at least one low-stock medicine
+--   SELECT su.supplier_name
+--   FROM suppliers su
+--   WHERE EXISTS (SELECT 1 FROM medicines m
+--                  WHERE m.supplier_id = su.supplier_id
+--                    AND m.stock_quantity <= m.reorder_level);
+--
+-- 11. Derived table: best-selling medicine
+--   SELECT name, total_sold
+--   FROM (SELECT m.name, SUM(s.quantity) AS total_sold
+--           FROM medicines m JOIN sales s ON m.medicine_id = s.medicine_id
+--          GROUP BY m.medicine_id, m.name) AS totals
+--   WHERE total_sold = (SELECT MAX(t.total_sold)
+--                         FROM (SELECT SUM(quantity) AS total_sold
+--                                 FROM sales GROUP BY medicine_id) AS t);
+--
+-- 12. Profit per bill (revenue - cost), using the prices saved on each sale
+--   SELECT b.bill_no,
+--          SUM(s.quantity * s.unit_price)                    AS revenue,
+--          SUM(s.quantity * s.unit_cost)                     AS cost,
+--          SUM(s.quantity * (s.unit_price - s.unit_cost))    AS profit
+--   FROM bills b JOIN sales s ON s.bill_id = b.bill_id
+--   GROUP BY b.bill_id, b.bill_no;

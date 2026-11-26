@@ -1,0 +1,320 @@
+/* ---------- top ---------- */
+.rep-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.rep-top h1 {
+  font-size: 22px;
+}
+
+.rep-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.rep-actions button {
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-csv {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-csv:hover {
+  background: var(--hover);
+}
+
+.btn-print {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+}
+
+.btn-print:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- tabs ---------- */
+.rep-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 5px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rep-tabs button {
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rep-tabs button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.rep-tabs button.active {
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent-deep2));
+  color: #fff;
+}
+
+/* ---------- filter ---------- */
+.rep-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.rep-filter label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rep-filter input[type="date"] {
+  padding: 8px 10px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  color-scheme: var(--scheme);
+}
+
+.rep-filter input[type="date"]:focus {
+  border-color: var(--accent);
+}
+
+.rep-filter button {
+  padding: 8px 14px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rep-filter button:hover {
+  border-color: var(--accent);
+}
+
+.rep-filter button.on {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #fff;
+}
+
+/* ---------- summary cards ---------- */
+.print-head {
+  display: none;
+}
+
+.rep-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.rep-card {
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid;
+  border-radius: 10px;
+}
+
+.rep-card.blue { border-top-color: var(--blue); }
+.rep-card.green { border-top-color: var(--green); }
+.rep-card.yellow { border-top-color: var(--yellow); }
+.rep-card.red { border-top-color: var(--red); }
+.rep-card.purple { border-top-color: var(--purple); }
+
+.rep-value {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.rep-value.small {
+  font-size: 18px;
+  padding: 5px 0;
+}
+
+.rep-card.blue .rep-value { color: var(--blue); }
+.rep-card.green .rep-value { color: var(--green); }
+.rep-card.yellow .rep-value { color: var(--yellow); }
+.rep-card.red .rep-value { color: var(--red); }
+.rep-card.purple .rep-value { color: var(--purple); }
+
+.rep-label {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- table ---------- */
+.rep-table-wrap {
+  max-height: calc(100vh - 380px);
+  min-height: 200px;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.rep-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rep-table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 14px;
+  text-align: left;
+  background: var(--head-bg);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.rep-table-wrap td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--row-line);
+  white-space: nowrap;
+}
+
+.rep-table-wrap tbody tr:hover {
+  background: var(--hover);
+}
+
+.rep-table-wrap .num {
+  text-align: right;
+}
+
+.rep-table-wrap td.pos { color: var(--green); font-weight: 700; }
+.rep-table-wrap td.neg { color: var(--red); font-weight: 700; }
+
+.rep-table-wrap .empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 20px;
+}
+
+.rep-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- status badge ---------- */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge.in-stock { background: rgba(52, 211, 153, 0.15); color: var(--green); }
+.badge.low,
+.badge.expiring-soon { background: rgba(251, 191, 36, 0.15); color: var(--yellow); }
+.badge.out-of-stock,
+.badge.expired { background: rgba(248, 113, 113, 0.15); color: var(--red); }
+
+/* ---------- Print: shudhu report print hobe ---------- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .rep-printable,
+  .rep-printable * {
+    visibility: visible;
+  }
+
+  .rep-printable {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: #000;
+    background: #fff;
+  }
+
+  .print-head {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .print-head span {
+    font-size: 12px;
+    color: #444;
+  }
+
+  .rep-card {
+    background: #fff;
+    border: 1px solid #999;
+    border-top: 3px solid #333;
+  }
+
+  .rep-card .rep-value { color: #000 !important; font-size: 18px; }
+  .rep-label { color: #444; }
+
+  .rep-table-wrap {
+    max-height: none;
+    overflow: visible;
+    background: #fff;
+    border: none;
+  }
+
+  .rep-table-wrap thead th {
+    position: static;
+    background: #eee;
+    color: #000;
+    border: 1px solid #999;
+  }
+
+  .rep-table-wrap td {
+    color: #000;
+    border: 1px solid #ccc;
+  }
+
+  .rep-table-wrap td.pos,
+  .rep-table-wrap td.neg { color: #000; }
+
+  .badge {
+    background: none !important;
+    color: #000 !important;
+    padding: 0;
+  }
+
+  .rep-note { color: #444; }
+}
