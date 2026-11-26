@@ -12,7 +12,8 @@
 
 // "/api" works in development because vite.config.js forwards it to
 // http://localhost:5000. For a deployed site set VITE_API_URL instead.
-const BASE = import.meta.env.VITE_API_URL || "/api";
+const rawBase = (import.meta.env.VITE_API_URL || "/api").trim().replace(/\/+$/, "");
+const BASE = rawBase.endsWith("/api") ? rawBase : `${rawBase}/api`;
 
 let token = null;
 let onUnauthorized = () => {};
