@@ -45,7 +45,8 @@ export async function login(req, res) {
   }
 
   // bcrypt.compare checks the typed password against the stored hash
-  const good = Boolean(user) && user.is_active === 1 && (await bcrypt.compare(String(password), user.password_hash));
+  const isActive = user?.is_active === 1 || user?.is_active === true;
+  const good = Boolean(user) && isActive && (await bcrypt.compare(String(password), user.password_hash));
 
   if (!good) {
     await loginHistoryModel.add(email, false, device);
