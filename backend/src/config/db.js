@@ -25,6 +25,7 @@ export const pool = new pg.Pool({
   user: env.db.user,
   password: env.db.password,
   database: env.db.name,
+  ssl: { rejectUnauthorized: false },
   max: 10,
 });
 
