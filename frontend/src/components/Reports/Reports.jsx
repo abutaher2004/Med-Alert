@@ -92,7 +92,7 @@ export default function Reports({ medicines, sales }) {
           items: s.items ? s.items.reduce((n, i) => n + i.qty, 0) : "—",
           amount: money(s.amount),
         })),
-        empty: "Ei somoye kono bikri nai.",
+        empty: "There are no sales at the moment.",
       };
     }
 
@@ -119,10 +119,10 @@ export default function Reports({ medicines, sales }) {
           { key: "rank", label: "#" },
           { key: "name", label: "Medicine" },
           { key: "qty", label: "Units Sold", num: true },
-          { key: "revenue", label: "Revenue (₹)", num: true },
+          { key: "revenue", label: "Revenue (৳)", num: true },
         ],
         rows: list.map((x, i) => ({ id: x.name, rank: i + 1, name: x.name, qty: x.qty, revenue: money(x.revenue) })),
-        empty: "Billing theke bill korle ekhane top osud dekhabe.",
+        empty: "The top-selling medicines will be displayed here when bills are generated from the Billing section.",
       };
     }
 
@@ -150,9 +150,9 @@ export default function Reports({ medicines, sales }) {
           { key: "name", label: "Medicine" },
           { key: "category", label: "Category" },
           { key: "qty", label: "Qty", num: true },
-          { key: "buy", label: "Buy ₹", num: true },
-          { key: "sell", label: "Sell ₹", num: true },
-          { key: "value", label: "Stock Value ₹", num: true },
+          { key: "buy", label: "Buy ৳", num: true },
+          { key: "sell", label: "Sell ৳", num: true },
+          { key: "value", label: "Stock Value ৳", num: true },
           { key: "status", label: "Status", badge: true },
         ],
         rows: list.map((m) => ({
@@ -165,7 +165,7 @@ export default function Reports({ medicines, sales }) {
           value: money(m.qty * m.buy),
           status: status(m),
         })),
-        empty: "Kono osud paoa jayni.",
+        empty: "No medicine found.",
       };
     }
 
@@ -194,19 +194,19 @@ export default function Reports({ medicines, sales }) {
           { key: "expiry", label: "Exp Date" },
           { key: "left", label: "Days" },
           { key: "qty", label: "Qty", num: true },
-          { key: "cost", label: "Cost ₹", num: true },
+          { key: "cost", label: "Cost ৳", num: true },
           { key: "status", label: "Status", badge: true },
         ],
         rows: list.map((m) => ({
           id: m.id,
           name: m.name,
           expiry: fmtDate(m.expiry),
-          left: m.days < 0 ? `${-m.days} din age` : `${m.days} din baki`,
+          left: m.days < 0 ? `${-m.days}Days ago.` : `${m.days} Days remaining.`,
           qty: m.qty,
           cost: money(m.qty * m.buy),
           status: m.days < 0 ? "Expired" : "Expiring soon",
         })),
-        empty: "Kono osud expire hoyni, expire hobe o na ✅",
+        empty: "No medicines have expired, and none are nearing expiration. ✅",
       };
     }
 
@@ -225,7 +225,7 @@ export default function Reports({ medicines, sales }) {
       title: "Profit Report",
       file: "profit-report.csv",
       summary: [
-        { label: "Revenue (GST chara)", value: inr(revenue), cls: "blue" },
+        { label: "Revenue (Excluding GST.)", value: inr(revenue), cls: "blue" },
         { label: "Cost", value: inr(cost), cls: "yellow" },
         { label: "Net Profit", value: inr(profit), cls: profit >= 0 ? "green" : "red" },
         { label: "Margin", value: (revenue ? (profit / revenue) * 100 : 0).toFixed(1) + "%", cls: "purple" },
@@ -233,9 +233,9 @@ export default function Reports({ medicines, sales }) {
       columns: [
         { key: "date", label: "Date" },
         { key: "bill", label: "Bill No" },
-        { key: "revenue", label: "Revenue ₹", num: true },
-        { key: "cost", label: "Cost ₹", num: true },
-        { key: "profit", label: "Profit ₹", num: true, sign: true },
+        { key: "revenue", label: "Revenue ৳", num: true },
+        { key: "cost", label: "Cost ৳", num: true },
+        { key: "profit", label: "Profit ৳", num: true, sign: true },
         { key: "margin", label: "Margin", num: true },
       ],
       rows: rows.map((r) => ({
@@ -247,15 +247,15 @@ export default function Reports({ medicines, sales }) {
         profit: money(r.profit),
         margin: (r.revenue ? (r.profit / r.revenue) * 100 : 0).toFixed(1) + "%",
       })),
-      note: "Note: GST profit e dhora hoyni. Shudhu Billing theke kora bill gulo dhora hoyeche (demo bikri bad).",
-      empty: "Billing theke bill korle ekhane labh dekhabe.",
+      note: "Note: GST is not included in the profit calculation. Only bills generated through the Billing section are considered (excluding demo sales).",
+      empty: "Profit will be displayed here when bills are generated through the Billing section..",
     };
   }, [tab, medicines, filteredSales, stockFilter]);
 
   const rangeText = usesDate
     ? from || to
-      ? `${from ? fmtDate(from) : "Shuru"} — ${to ? fmtDate(to) : "Ekhon porjonto"}`
-      : "Shob somoy"
+      ? `${from ? fmtDate(from) : "Shuru"} — ${to ? fmtDate(to) : "So far."}`
+      : "Always."
     : "";
 
   return (
